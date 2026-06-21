@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #0057B8;
+  --color-secondary: #00AEEF;
+  --color-accent: #F4C300;
+  --color-dark: #0F172A;
+}
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-900 dark:bg-dark dark:text-slate-50 antialiased transition-colors duration-300;
+  }
+}
+
+.glass {
+  @apply bg-white/70 dark:bg-slate-800/70 backdrop-blur-md border border-white/20 dark:border-slate-700/50;
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+}
+
+@utility shadow-soft {
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+}
+

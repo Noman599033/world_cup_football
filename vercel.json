@@ -1,17 +1,12 @@
 {
   "rewrites": [
     {
-      "source": "/(.*)",
-      "destination": "/"
-    }
-  ]
-}
-
-{
-  "rewrites": [
-    {
       "source": "/api/(.*)",
       "destination": "https://api.football-data.org/$1"
+    },
+    {
+      "source": "/:path*",
+      "destination": "/index.html"
     }
   ]
 }

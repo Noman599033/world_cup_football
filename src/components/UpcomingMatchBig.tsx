@@ -30,7 +30,8 @@ const UpcomingMatchBig = ({ matches }: any) => {
       return res.data;
     },
     enabled: isLive,
-    refetchInterval: 30000
+    staleTime: 2 * 60 * 1000,
+    refetchInterval: 2 * 60 * 1000
   });
 
   const detailedMatch = isLive && liveDetails ? liveDetails : upcoming;
@@ -62,11 +63,11 @@ const UpcomingMatchBig = ({ matches }: any) => {
   ).sort((a: any, b: any) => new Date(a.utcDate).getTime() - new Date(b.utcDate).getTime());
 
   return (
-    <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="my-12 relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-primary to-blue-900 shadow-2xl border border-blue-800 flex flex-col">
+    <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="my-12 relative overflow-hidden rounded-3xl bg-theme-gradient shadow-2xl border border-indigo-500/30 flex flex-col">
       <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1518605368461-1e1e1fd1d1f0?q=80&w=2000&auto=format&fit=crop')] opacity-10 bg-cover bg-center mix-blend-overlay"></div>
       
       <div className="relative z-10 px-6 py-12 md:p-16 flex flex-col items-center">
-        <span className={`text-white text-xs font-black px-4 py-1.5 rounded-full tracking-widest uppercase mb-10 shadow-lg ${isLive ? 'bg-red-600 shadow-red-600/30 animate-pulse' : 'bg-primary shadow-blue-500/30'}`}>
+        <span className={`text-white text-xs font-black px-4 py-1.5 rounded-full tracking-widest uppercase mb-10 shadow-lg ${isLive ? 'bg-red-600 shadow-red-600/30 animate-pulse' : 'bg-white/20 backdrop-blur-md border border-white/30 shadow-indigo-500/30'}`}>
           {isLive ? 'Live Match' : 'Next Big Match'}
         </span>
         
@@ -100,6 +101,15 @@ const UpcomingMatchBig = ({ matches }: any) => {
               {isLive ? (
                 <>
                   <p className="text-red-400 font-black text-sm md:text-lg animate-pulse whitespace-nowrap">MATCH {upcoming.status === 'PAUSED' ? 'HALFTIME' : 'RUNNING'}</p>
+                  <a 
+                    href="https://tv.blogma.sbs/2026/01/hd1.html?live=7" 
+                    target="_blank" 
+                    rel="noreferrer"
+                    className="mt-4 flex items-center justify-center space-x-2 bg-gradient-to-r from-red-600 to-red-500 hover:from-red-500 hover:to-red-400 text-white px-4 py-2 rounded-lg font-bold shadow-lg shadow-red-500/40 transition hover:scale-105 whitespace-nowrap"
+                  >
+                    <div className="w-2 h-2 bg-white rounded-full animate-ping"></div>
+                    <span className="text-sm">WATCH LIVE TV</span>
+                  </a>
                 </>
               ) : (
                 <>
@@ -107,15 +117,6 @@ const UpcomingMatchBig = ({ matches }: any) => {
                   <p className="text-slate-300 text-xs md:text-sm whitespace-nowrap">BD Time</p>
                 </>
               )}
-              <a 
-                href="https://tv.blogma.sbs/2026/01/hd1.html?live=7" 
-                target="_blank" 
-                rel="noreferrer"
-                className="mt-4 flex items-center justify-center space-x-2 bg-gradient-to-r from-red-600 to-red-500 hover:from-red-500 hover:to-red-400 text-white px-4 py-2 rounded-lg font-bold shadow-lg shadow-red-500/40 transition hover:scale-105 whitespace-nowrap"
-              >
-                <div className="w-2 h-2 bg-white rounded-full animate-ping"></div>
-                <span className="text-sm">WATCH LIVE TV</span>
-              </a>
             </div>
           </div>
           

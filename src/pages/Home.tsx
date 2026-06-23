@@ -1,12 +1,13 @@
-import React from 'react';
+import React, { useEffect } from 'react';
+import Swal from 'sweetalert2';
 import { useQuery } from '@tanstack/react-query';
 import { fetchTournamentDetails, fetchAllMatches, fetchGroupStandings, fetchTopScorers } from '../api/football';
 import Hero from '../components/Hero';
 import UpcomingMatchBig from '../components/UpcomingMatchBig';
 import NextUpcomingMatches from '../components/NextUpcomingMatches';
 import StatsCards from '../components/StatsCards';
-import TopScorers from '../components/TopScorers';
 import TeamGoals from '../components/TeamGoals';
+import TournamentAwards from '../components/TournamentAwards';
 import LiveMatches from '../components/LiveMatches';
 import Standings from '../components/Standings';
 import Fixtures from '../components/Fixtures';
@@ -14,21 +15,54 @@ import KnockoutBracket from '../components/KnockoutBracket';
 import { motion } from 'framer-motion';
 
 const Home = () => {
-  const { data: tournament, isLoading: isTournamentLoading, isFetching: isTournamentFetching } = useQuery({ queryKey: ['tournament'], queryFn: fetchTournamentDetails, refetchInterval: 60000 });
-  const { data: matches, isLoading: isMatchesLoading, isFetching: isMatchesFetching } = useQuery({ queryKey: ['matches'], queryFn: fetchAllMatches, refetchInterval: 30000 });
-  const { data: standings, isLoading: isStandingsLoading, isFetching: isStandingsFetching } = useQuery({ queryKey: ['standings'], queryFn: fetchGroupStandings, refetchInterval: 30000 });
-  const { data: scorers, isLoading: isScorersLoading, isFetching: isScorersFetching } = useQuery({ queryKey: ['scorers'], queryFn: fetchTopScorers, refetchInterval: 30000 });
+  const { data: tournament, isLoading: isTournamentLoading, isFetching: isTournamentFetching, isError: isTournamentError } = useQuery({
+    queryKey: ['tournament'],
+    queryFn: fetchTournamentDetails,
+    refetchInterval: 1 * 60 * 1000,
+    retry: 3,
+    retryDelay: attempt => Math.min(1000 * Math.pow(2, attempt), 30000)
+  });
+  const { data: matches, isLoading: isMatchesLoading, isFetching: isMatchesFetching, isError: isMatchesError } = useQuery({
+    queryKey: ['matches'],
+    queryFn: fetchAllMatches,
+    refetchInterval: 1 * 60 * 1000,
+    retry: 3,
+    retryDelay: attempt => Math.min(1000 * Math.pow(2, attempt), 30000)
+  });
+  const { data: standings, isLoading: isStandingsLoading, isFetching: isStandingsFetching, isError: isStandingsError } = useQuery({
+    queryKey: ['standings'],
+    queryFn: fetchGroupStandings,
+    refetchInterval: 1 * 60 * 1000,
+    retry: 3,
+    retryDelay: attempt => Math.min(1000 * Math.pow(2, attempt), 30000)
+  });
+  const { data: scorers, isLoading: isScorersLoading, isFetching: isScorersFetching, isError: isScorersError } = useQuery({
+    queryKey: ['scorers'],
+    queryFn: fetchTopScorers,
+    refetchInterval: 1 * 60 * 1000,
+    retry: 3,
+    retryDelay: attempt => Math.min(1000 * Math.pow(2, attempt), 30000)
+  });
+
+  useEffect(() => {
+    if (isTournamentError || isMatchesError || isStandingsError || isScorersError) {
+      Swal.fire({
+        title: 'Data Fetch Error',
+        text: 'There was a problem loading the latest data. Please try again.',
+        icon: 'error',
+        confirmButtonColor: '#0057B8',
+        confirmButtonText: 'Reload Page',
+        allowOutsideClick: false
+      }).then((result) => {
+        if (result.isConfirmed) {
+          window.location.reload();
+        }
+      });
+    }
+  }, [isTournamentError, isMatchesError, isStandingsError, isScorersError]);
 
   const isInitialLoad = isTournamentLoading || isMatchesLoading || isStandingsLoading || isScorersLoading;
   const isBackgroundRefreshing = !isInitialLoad && (isMatchesFetching || isStandingsFetching || isScorersFetching || isTournamentFetching);
-
-  if (isInitialLoad) {
-    return (
-      <div className="flex justify-center items-center h-screen">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
-      </div>
-    );
-  }
 
   return (
     <div className="space-y-16 pb-16 overflow-x-hidden">
@@ -38,8 +72,8 @@ const Home = () => {
         <NextUpcomingMatches matches={matches?.matches} />
       </div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 my-12">
-          <TopScorers scorersData={scorers} />
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 my-12 items-stretch">
+          <TournamentAwards scorersData={scorers} />
           <TeamGoals standings={standings?.standings} />
         </div>
 

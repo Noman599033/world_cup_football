@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { TrophyIcon, CalendarIcon, FireIcon, ChartBarIcon } from '@heroicons/react/24/outline';
 
 const Hero = ({ tournament, matches }: any) => {
   const matchesList = matches?.matches || [];
@@ -29,23 +30,30 @@ const Hero = ({ tournament, matches }: any) => {
             Canada • Mexico • United States
           </p>
           
-          <div className="flex flex-wrap justify-center gap-6 mt-8">
-            <div className="glass px-6 py-4 rounded-2xl flex flex-col items-center">
-              <span className="text-3xl font-bold">{totalMatches}</span>
-              <span className="text-xs uppercase tracking-wider text-blue-200">Total Matches</span>
-            </div>
-            <div className="glass px-6 py-4 rounded-2xl flex flex-col items-center">
-              <span className="text-3xl font-bold">{playedMatches}</span>
-              <span className="text-xs uppercase tracking-wider text-blue-200">Matches Played</span>
-            </div>
-            <div className="glass px-6 py-4 rounded-2xl flex flex-col items-center">
-              <span className="text-3xl font-bold">{goalsScored}</span>
-              <span className="text-xs uppercase tracking-wider text-blue-200">Goals Scored</span>
-            </div>
-            <div className="glass px-6 py-4 rounded-2xl flex flex-col items-center">
-              <span className="text-3xl font-bold">{avgGoals}</span>
-              <span className="text-xs uppercase tracking-wider text-blue-200">Avg Goals/Match</span>
-            </div>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6 mt-12 w-full max-w-5xl mx-auto px-2">
+            <motion.div whileHover={{ y: -5, scale: 1.02 }} className="bg-gradient-to-br from-slate-900/80 to-slate-800/80 backdrop-blur-md border border-slate-700/50 p-4 md:p-6 rounded-2xl flex flex-col items-center shadow-2xl shadow-black/30 group transition-all">
+              <CalendarIcon className="w-7 h-7 md:w-9 md:h-9 text-blue-400 mb-2 md:mb-3 group-hover:scale-110 group-hover:text-blue-300 transition-all duration-300" />
+              <span className="text-3xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-br from-white to-slate-300 tracking-tight">{totalMatches}</span>
+              <span className="text-[10px] md:text-xs uppercase tracking-widest text-slate-400 font-bold mt-2 text-center">Total Matches</span>
+            </motion.div>
+            
+            <motion.div whileHover={{ y: -5, scale: 1.02 }} className="bg-gradient-to-br from-slate-900/80 to-slate-800/80 backdrop-blur-md border border-slate-700/50 p-4 md:p-6 rounded-2xl flex flex-col items-center shadow-2xl shadow-black/30 group transition-all">
+              <TrophyIcon className="w-7 h-7 md:w-9 md:h-9 text-accent mb-2 md:mb-3 group-hover:scale-110 group-hover:text-yellow-300 transition-all duration-300" />
+              <span className="text-3xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-br from-white to-slate-300 tracking-tight">{playedMatches}</span>
+              <span className="text-[10px] md:text-xs uppercase tracking-widest text-slate-400 font-bold mt-2 text-center">Matches Played</span>
+            </motion.div>
+            
+            <motion.div whileHover={{ y: -5, scale: 1.02 }} className="bg-gradient-to-br from-slate-900/80 to-slate-800/80 backdrop-blur-md border border-slate-700/50 p-4 md:p-6 rounded-2xl flex flex-col items-center shadow-2xl shadow-black/30 group transition-all">
+              <FireIcon className="w-7 h-7 md:w-9 md:h-9 text-red-500 mb-2 md:mb-3 group-hover:scale-110 group-hover:text-red-400 transition-all duration-300" />
+              <span className="text-3xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-br from-white to-slate-300 tracking-tight">{goalsScored}</span>
+              <span className="text-[10px] md:text-xs uppercase tracking-widest text-slate-400 font-bold mt-2 text-center">Goals Scored</span>
+            </motion.div>
+            
+            <motion.div whileHover={{ y: -5, scale: 1.02 }} className="bg-gradient-to-br from-slate-900/80 to-slate-800/80 backdrop-blur-md border border-slate-700/50 p-4 md:p-6 rounded-2xl flex flex-col items-center shadow-2xl shadow-black/30 group transition-all">
+              <ChartBarIcon className="w-7 h-7 md:w-9 md:h-9 text-green-400 mb-2 md:mb-3 group-hover:scale-110 group-hover:text-green-300 transition-all duration-300" />
+              <span className="text-3xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-br from-white to-slate-300 tracking-tight">{avgGoals}</span>
+              <span className="text-[10px] md:text-xs uppercase tracking-widest text-slate-400 font-bold mt-2 text-center">Avg Goals/Match</span>
+            </motion.div>
           </div>
         </motion.div>
       </div>

@@ -14,6 +14,9 @@ export default defineConfig({
         target: 'https://api.football-data.org',
         changeOrigin: true,
         rewrite: (path) => path.replace(/^\/api/, ''),
+        headers: {
+          'X-Auth-Token': '4ac095f9a3104f5faf9029514b7ade69'
+        }
       },
     },
   },

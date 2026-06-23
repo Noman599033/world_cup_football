@@ -22,3 +22,15 @@
   box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
 }
 
+@utility bg-theme-gradient {
+  @apply bg-gradient-to-r from-blue-700 via-indigo-600 to-purple-600;
+}
+
+@utility bg-theme-gradient-hover {
+  @apply hover:from-blue-600 hover:via-indigo-500 hover:to-purple-500;
+}
+
+@utility text-theme-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-700 via-indigo-600 to-purple-600;
+}
+

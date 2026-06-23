@@ -37,16 +37,28 @@ const NextUpcomingMatches = ({ matches }: any) => {
              transition={{ delay: i * 0.1 }}
              className="bg-white rounded-2xl shadow-lg border border-slate-100 p-6 flex flex-col hover:shadow-xl transition-shadow"
           >
-            <div className="flex justify-between items-center text-xs text-slate-500 font-bold mb-4">
-               <span>MATCH {m.matchday || 'TBA'}</span>
-               <span className="text-primary bg-blue-50 px-2 py-1 rounded-md">{formatToBDTime(m.utcDate)}</span>
+            <div className="flex justify-between items-start text-xs text-slate-500 font-bold mb-4">
+               <span className="mt-1">MATCH {i + 1}</span>
+               <div className="text-indigo-600 bg-indigo-50 px-2.5 py-1.5 rounded-lg flex flex-col items-end text-right leading-tight">
+                  {(() => {
+                    const parts = formatToBDTime(m.utcDate).split(', ');
+                    const time = parts.pop();
+                    const date = parts.join(', ');
+                    return (
+                      <>
+                        <span>{date}</span>
+                        <span className="font-black mt-0.5">{time}</span>
+                      </>
+                    );
+                  })()}
+               </div>
             </div>
             
             <div className="flex items-center justify-between mb-4 flex-1">
               {/* Home */}
               <div className="flex flex-col items-center flex-1">
                 <img src={m.homeTeam?.crest} className="w-12 h-12 object-contain mb-2" alt={m.homeTeam?.name} />
-                <span className="text-sm font-black text-center leading-tight truncate w-full">{m.homeTeam?.tla || m.homeTeam?.name}</span>
+                <span className="text-sm font-black text-center leading-tight w-full break-words">{m.homeTeam?.tla || m.homeTeam?.name}</span>
               </div>
               
               <div className="px-4 text-slate-300 font-black italic">VS</div>
@@ -54,12 +66,12 @@ const NextUpcomingMatches = ({ matches }: any) => {
               {/* Away */}
               <div className="flex flex-col items-center flex-1">
                 <img src={m.awayTeam?.crest} className="w-12 h-12 object-contain mb-2" alt={m.awayTeam?.name} />
-                <span className="text-sm font-black text-center leading-tight truncate w-full">{m.awayTeam?.tla || m.awayTeam?.name}</span>
+                <span className="text-sm font-black text-center leading-tight w-full break-words">{m.awayTeam?.tla || m.awayTeam?.name}</span>
               </div>
             </div>
             
-            <div className="mt-auto bg-slate-50 text-center py-2 rounded-lg text-xs font-semibold text-slate-600 border border-slate-100">
-              {m.stage === 'GROUP_STAGE' ? `Group ${m.group?.split(' ')[1] || m.group}` : m.stage.replace(/_/g, ' ')}
+            <div className="mt-auto bg-slate-50 text-center py-2 rounded-lg text-xs font-semibold text-slate-600 border border-slate-100 uppercase tracking-wider">
+              {(m.group || m.stage || '').replace(/_/g, ' ')}
             </div>
           </motion.div>
         ))}

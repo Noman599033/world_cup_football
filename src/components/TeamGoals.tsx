@@ -20,18 +20,23 @@ const TeamGoals = ({ standings }: any) => {
 
   return (
     <div className="bg-white rounded-xl shadow-lg border border-slate-200 overflow-hidden flex flex-col h-full w-full">
-      <div className="bg-slate-100 p-4 border-b border-slate-200 shrink-0">
-        <h3 className="font-bold text-slate-800 uppercase tracking-wider text-center">Most Goals by Team</h3>
+      <div className="bg-theme-gradient p-6 text-white text-center shrink-0">
+        <h3 className="text-xl font-black uppercase tracking-wider text-accent flex items-center justify-center gap-2">
+          Most Goals by Team
+        </h3>
       </div>
       <div className={`divide-y divide-slate-100 flex-1 ${showAll ? 'max-h-[600px] overflow-y-auto scrollbar-thin' : ''}`}>
         {listTeams.map((t: any, idx: number) => (
-          <div key={t.team.id} className="p-4 flex items-center justify-between hover:bg-slate-50 transition">
-            <div className="flex items-center space-x-3">
+          <div key={t.team.id} className="p-4 flex items-center justify-between hover:bg-slate-50 transition border-b border-slate-50 last:border-0">
+            <div className="flex items-center space-x-4">
               <div className="w-6 text-center font-bold text-slate-400">{idx + 1}</div>
-              <img src={t.team.crest} className="w-6 h-6 object-contain" />
-              <p className="font-semibold text-slate-800">{t.team.name}</p>
+              <img src={t.team.crest} className="w-8 h-8 object-contain drop-shadow-sm" alt={t.team.name} />
+              <p className="font-semibold text-slate-800 leading-tight">{t.team.name}</p>
             </div>
-            <div className="bg-primary text-white rounded px-2 py-1 font-bold text-sm">{t.goalsFor}</div>
+            <div className="bg-theme-gradient text-white rounded-lg px-3 py-1 font-black shadow-md flex items-center gap-1">
+              <span>{t.goalsFor}</span>
+              <span className="text-xs opacity-80"></span>
+            </div>
           </div>
         ))}
       </div>

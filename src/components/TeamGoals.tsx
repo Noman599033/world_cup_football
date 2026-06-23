@@ -14,6 +14,7 @@ const TeamGoals = ({ standings }: any) => {
     });
   });
 
+
   allTeams.sort((a, b) => b.goalsFor - a.goalsFor);
   const displayCount = showAll ? allTeams.length : 10;
   const listTeams = allTeams.slice(0, displayCount);

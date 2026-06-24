@@ -1,9 +1,13 @@
 import axios from 'axios';
 
-export const BASE_URL = '/api/v4';
+export const BASE_URL = 'https://api.football-data.org/v4';
 
 export const footballApi = axios.create({
   baseURL: BASE_URL,
+  headers: {
+    // Vite injects the variable at build time. Fallback to empty string for local dev if not set.
+    'X-Auth-Token': import.meta.env.VITE_FOOTBALL_DATA_API_KEY || ''
+  }
 });
 
 const waitForRateLimit = (retryCount: number) => {

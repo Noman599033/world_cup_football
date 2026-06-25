@@ -5,7 +5,7 @@ import { useQuery } from '@tanstack/react-query';
 import { footballApi } from '../api/football';
 
 const UpcomingMatchBig = ({ matches }: any) => {
-  if (!matches) return null;
+  if (!matches || !Array.isArray(matches) || matches.length === 0) return null;
   // Filter matches intelligently: Group Stage matches cannot physically exceed ~120 minutes. 
   // If API gets stuck on IN_PLAY, discard it if older than 120 mins.
   const activeMatches = matches.filter((m: any) => {

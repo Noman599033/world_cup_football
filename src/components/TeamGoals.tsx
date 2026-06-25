@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 
 const TeamGoals = ({ standings }: any) => {
   const [showAll, setShowAll] = useState(false);
-  if (!standings) return null;
+  if (!standings || !Array.isArray(standings)) return null;
 
   const allTeams: any[] = [];
   standings.forEach((g: any) => {

@@ -1,7 +1,7 @@
 import React from 'react';
 
 const Standings = ({ standings }: any) => {
-  if (!standings) return null;
+  if (!standings || !Array.isArray(standings)) return null;
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">

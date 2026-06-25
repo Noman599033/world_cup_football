@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { formatToBDTime } from '../utils/timeFormat';
 
 const NextUpcomingMatches = ({ matches }: any) => {
-  if (!matches) return null;
+  if (!matches || !Array.isArray(matches) || matches.length === 0) return null;
 
   const activeMatches = matches.filter((m: any) => {
     if (!['IN_PLAY', 'PAUSED'].includes(m.status)) return false;

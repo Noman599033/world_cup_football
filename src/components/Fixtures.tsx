@@ -12,7 +12,7 @@ const Fixtures = ({ matches }: any) => {
   
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   
-  const safeMatches = matches || [];
+  const safeMatches = Array.isArray(matches) ? matches : [];
   
   const filteredMatches = safeMatches.filter((m: any) => {
     if (filter === 'FINISHED') return m.status === 'FINISHED';

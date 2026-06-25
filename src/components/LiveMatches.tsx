@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 
 const LiveMatches = ({ matches }: any) => {
-  const liveMatches = matches?.filter((m: any) => ['IN_PLAY', 'PAUSED'].includes(m.status)) || [];
+  const liveMatches = (Array.isArray(matches) ? matches : [])?.filter((m: any) => ['IN_PLAY', 'PAUSED'].includes(m.status)) || [];
 
   if (liveMatches.length === 0) {
     return (

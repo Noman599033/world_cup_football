@@ -1,7 +1,7 @@
 import React from 'react';
 
 const getTeam = (standings: any, groupLetter: string, pos: number) => {
-  if (!standings) return null;
+  if (!standings || !Array.isArray(standings)) return null;
   const group = standings.find((g: any) => 
     g.group?.toUpperCase() === `GROUP ${groupLetter}` || 
     g.group?.toUpperCase() === `GROUP_${groupLetter}`
@@ -11,7 +11,7 @@ const getTeam = (standings: any, groupLetter: string, pos: number) => {
 };
 
 const findTeamByName = (standings: any, name: string) => {
-  if (!standings) return { name };
+  if (!standings || !Array.isArray(standings)) return { name };
   for (const group of standings) {
     for (const row of group.table) {
       if (row.team.name === name) return row.team;

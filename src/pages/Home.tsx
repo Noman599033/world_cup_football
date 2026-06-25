@@ -47,16 +47,14 @@ const Home = () => {
   useEffect(() => {
     if (isTournamentError || isMatchesError || isStandingsError || isScorersError) {
       Swal.fire({
-        title: 'Data Fetch Error',
-        text: 'There was a problem loading the latest data. Please try again.',
-        icon: 'error',
-        confirmButtonColor: '#0057B8',
-        confirmButtonText: 'Reload Page',
-        allowOutsideClick: false
-      }).then((result) => {
-        if (result.isConfirmed) {
-          window.location.reload();
-        }
+        title: 'Live Data Unavailable',
+        text: 'Showing cached or offline data.',
+        icon: 'warning',
+        toast: true,
+        position: 'top-end',
+        showConfirmButton: false,
+        timer: 4000,
+        timerProgressBar: true
       });
     }
   }, [isTournamentError, isMatchesError, isStandingsError, isScorersError]);

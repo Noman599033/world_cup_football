@@ -10,7 +10,7 @@ const TournamentAwards = ({ scorersData }: any) => {
     setShowAll(false);
   }, [activeTab]);
 
-  if (!scorersData || !scorersData.scorers) return null;
+  if (!scorersData || !Array.isArray(scorersData.scorers)) return null;
   const scorers = scorersData.scorers;
 
   // Golden Boot: All players with 1+ goals

@@ -3,10 +3,11 @@ import axios from 'axios';
 export const BASE_URL = 'https://api.football-data.org/v4';
 
 export const footballApi = axios.create({
-  // Use Vite proxy in development to avoid CORS. In production, use the actual API base URL.
-  baseURL: import.meta.env.DEV ? '/api/v4' : BASE_URL,
+  // Use proxy in both dev and production to avoid CORS. 
+  // Vite handles it locally, and vercel.json + api/proxy.js handle it on Vercel.
+  baseURL: '/api/v4',
   headers: {
-    // Vite injects the variable at build time. Fallback to empty string for local dev if not set.
+    // The Vercel proxy injects the token, but we include it here just in case.
     'X-Auth-Token': import.meta.env.VITE_FOOTBALL_DATA_API_KEY || ''
   }
 });

@@ -33,9 +33,9 @@ const Navbar = () => {
                 <svg className="w-4 h-4 text-purple-400 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
               </button>
               <div className="absolute top-full right-0 w-48 bg-slate-800 rounded-2xl shadow-2xl py-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 border border-slate-700/50 transform translate-y-2 group-hover:translate-y-0">
-                <a href="https://tv.blogma.sbs/2026/01/hd1.html?live=1" target="_blank" rel="noreferrer" className="block px-5 py-2.5 text-sm text-slate-300 hover:bg-slate-700/50 hover:text-white transition border-l-2 border-transparent hover:border-purple-500">TV Server 1</a>
-                <a href="https://livekhelatv.com/" target="_blank" rel="noreferrer" className="block px-5 py-2.5 text-sm text-slate-300 hover:bg-slate-700/50 hover:text-white transition border-l-2 border-transparent hover:border-purple-500">TV Server 2</a>
-                <a href="https://toffeelive.com/en" target="_blank" rel="noreferrer" className="block px-5 py-2.5 text-sm text-slate-300 hover:bg-slate-700/50 hover:text-white transition border-l-2 border-transparent hover:border-purple-500">TV Server 3</a>
+                <a href="https://tv96.hd44.net/" target="_blank" rel="noreferrer" className="block px-5 py-2.5 text-sm text-slate-300 hover:bg-slate-700/50 hover:text-white transition border-l-2 border-transparent hover:border-purple-500">Arabic Server</a>
+                <a href="https://livekhelatv.com/" target="_blank" rel="noreferrer" className="block px-5 py-2.5 text-sm text-slate-300 hover:bg-slate-700/50 hover:text-white transition border-l-2 border-transparent hover:border-purple-500">English Server</a>
+                <a href="https://toffeelive.com/en" target="_blank" rel="noreferrer" className="block px-5 py-2.5 text-sm text-slate-300 hover:bg-slate-700/50 hover:text-white transition border-l-2 border-transparent hover:border-purple-500">Toffee</a>
               </div>
             </div>
           </nav>
@@ -69,9 +69,9 @@ const Navbar = () => {
             </button>
             <div className={`overflow-hidden transition-all duration-300 ${isMobileLiveTvOpen ? 'max-h-40 opacity-100 mt-2' : 'max-h-0 opacity-0'}`}>
               <div className="grid grid-cols-1 gap-2 px-4 pb-3">
-                <a href="https://tv.blogma.sbs/2026/01/hd1.html?live=1" target="_blank" rel="noreferrer" className="bg-theme-gradient text-white text-center rounded-lg py-2.5 text-sm font-bold">Watch Server 1</a>
-                <a href="https://livekhelatv.com/" className="bg-slate-800/80 border border-slate-700 text-slate-300 text-center rounded-lg py-2.5 text-sm font-bold hover:bg-slate-700 transition">Server 2</a>
-                <a href="https://toffeelive.com/en" className="bg-slate-800/80 border border-slate-700 text-slate-300 text-center rounded-lg py-2.5 text-sm font-bold hover:bg-slate-700 transition">Server 3</a>
+                <a href="https://tv96.hd44.net/" target="_blank" rel="noreferrer" className="bg-theme-gradient text-white text-center rounded-lg py-2.5 text-sm font-bold">Arabic Server</a>
+                <a href="https://livekhelatv.com/" className="bg-slate-800/80 border border-slate-700 text-slate-300 text-center rounded-lg py-2.5 text-sm font-bold hover:bg-slate-700 transition">English Server</a>
+                <a href="https://toffeelive.com/en" className="bg-slate-800/80 border border-slate-700 text-slate-300 text-center rounded-lg py-2.5 text-sm font-bold hover:bg-slate-700 transition">Toffee</a>
               </div>
             </div>
           </div>

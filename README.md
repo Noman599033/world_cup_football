@@ -3,9 +3,7 @@
 A modern, responsive football tournament dashboard built with React, TypeScript, and Tailwind CSS. Follow tournament statistics, match schedules, live match updates, group standings, top scorers, and knockout-stage progress in one place.
 
 🔴 **Live Website:** [World Cup 2026 – Live Center](https://world-cup-football-lilac.vercel.app/)
-
 ---
-
 ## ✨ Features
 
 ### 🏆 Tournament Dashboard

@@ -155,5 +155,4 @@ Software Engineer | PHP & Laravel | React & TypeScript
 ---
 
 ## 📄 Disclaimer
-
 This is an independent educational and portfolio project. It is not affiliated with, endorsed by, or officially connected to FIFA or the FIFA World Cup.
